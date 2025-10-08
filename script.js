@@ -25,10 +25,13 @@ function toggleSort() {
 
 function loadData() {
   const id = document.getElementById('logId').value || 'FoGqwz6o';
-  fetch(`https://api.gpplugins.com:2096/val/getLogs?id=${id}`)
+  const proxyBase = 'https://proxy-server-75jo.onrender.com/proxy';
+  const url = `${proxyBase}?id=${id}`;
+
+  fetch(url)
     .then(res => res.json())
     .then(data => {
-      const logs = data.logs;
+    const logs = data.logs;
       const summary = {};
       const earnings = {};
       const itemsTotal = {};
