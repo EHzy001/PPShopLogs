@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eladások összesítése</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <h1>Eladások összesítése</h1>
+    <div class="input-container">
+      <input type="text" id="logId" placeholder="Log ID..." />
+      <button onclick="loadData()">Lekérés</button>
+  
+      <label for="itemFilter">Tétel szűrés:</label>
+      <select id="itemFilter" onchange="loadData()">
+        <option value="ALL">Összes</option>
+      </select>
+    </div>
+  
+    <div class="navbar">
+      <button onclick="switchTab('players')">Játékosok</button>
+      <button onclick="switchTab('items')">Tárgyak</button>
+    </div>
+  
+    <button class="toggle-sort" onclick="toggleSort()">Rendezés váltása: <span id="sortMode">Pénz</span></button>
+    <button class="toggle-all" onclick="toggleAll()">Összes összecsukása</button>
+    <div id="output"></div>
+  </body>
+
+</html>
